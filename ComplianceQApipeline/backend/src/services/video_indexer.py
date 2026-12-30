@@ -46,12 +46,13 @@ class VideoIndexerService:
         logger.info(f"Downloading YouTube video: {url}")
         
         ydl_opts = {
-         'format': 'best',
+         'format': 'bestvideo[ext=mp4]+bestaudio[ext=m4a]/bestvideo+bestaudio/best',
+         'merge_output_format': 'mp4',
          'outtmpl': output_path, # output template
          'quiet': False,
          'no_warnings': False,
     # Add these options:
-         'extractor_args': {'youtube': {'player_client': ['android', 'web']}},
+         'extractor_args': {'youtube': {'player_client': ['visionos', 'web']}},
          'http_headers': {
         'User-Agent': 'Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36'
     }

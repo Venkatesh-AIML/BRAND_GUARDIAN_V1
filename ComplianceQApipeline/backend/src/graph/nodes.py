@@ -38,7 +38,7 @@ def index_video_node(state: VideoAuditState) -> Dict[str, Any]:
         vi_service = VideoIndexerService()
         # Download : yt-dlp
         if "youtube.com" in video_url or "youtu.be" in video_url:
-            local_path = vi_service.download_youtube_video(video_url, outpt_path = local_filename)
+            local_path = vi_service.download_youtube_video(video_url, output_path = local_filename)
         else:
             raise Exception("Please provide a valid youtube video url for this test.")
         # Upload
